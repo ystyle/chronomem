@@ -8,7 +8,7 @@ FROM archlinux:latest
 
 # 非 root 运行（生产安全）：uid 1000 与宿主数据目录属主（ystyle）对齐，卷可写
 RUN useradd -u 1000 -m app \
-    && pacman -Sy --noconfirm liburing tzdata ca-certificates curl \
+    && pacman -Syu --noconfirm --needed liburing tzdata ca-certificates curl \
     && rm -rf /var/cache/pacman/pkg
 
 WORKDIR /app
