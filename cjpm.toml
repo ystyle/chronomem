@@ -14,7 +14,7 @@ repository = "https://atomgit.com/ystyle/chronomem"
 #   mcp = { path = "../mcp-cj" }
 [dependencies]
 mcp = "2.3.18"
-tsdb = "0.6.2"
+tsdb = "0.6.3"
 llm_api = "1.4.1"
 cron = "1.0.1"
 cjxt = "1.3.0"
@@ -30,9 +30,6 @@ compile-option = "--static -Woff unused"
 
 [target.x86_64-unknown-linux-gnu.bin-dependencies]
 path-option = ["${CANGJIE_STDX_PATH}"]
-
-[target.x86_64-unknown-linux-gnu]
-link-option = "-luring"
 
 # Windows 目标也需要声明 stdx 的位置：源码直接 import stdx.net.http / stdx.log，
 # 而 cjpm 只认**本目标块**里的 bin-dependencies。缺这块时在 Windows 上会报
