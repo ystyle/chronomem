@@ -2,13 +2,14 @@
 # 构建策略：宿主工具链产出静态链接二进制（cjpm build，--static，无 libcangjie-runtime 依赖），
 # 镜像内不重编译——容器里没有仓颉工具链，也不该有。
 # 基础镜像 archlinux：与宿主编译环境 glibc 一致，避免 GLIBC 符号缺失；
-# badgercj 的 io_uring 动态依赖（liburing.so.2）+ 时区数据（自然窗口日历）+ CA 证书（LLM TLS）一并安装；
+# 时区数据（自然窗口日历）+ CA 证书（LLM TLS）一并安装；
+# badgercj 2.4.0 起 io_uring 走 libc syscall 直连，镜像不再需要 liburing。
 # curl 供 HEALTHCHECK 使用。
 FROM archlinux:latest
 
 # 非 root 运行（生产安全）：uid 1000 与宿主数据目录属主（ystyle）对齐，卷可写
 RUN useradd -u 1000 -m app \
-    && pacman -Syu --noconfirm --needed liburing tzdata ca-certificates curl \
+    && pacman -Syu --noconfirm --needed tzdata ca-certificates curl \
     && rm -rf /var/cache/pacman/pkg
 
 WORKDIR /app

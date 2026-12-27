@@ -100,8 +100,7 @@ Expand-Archive chronomem.zip -DestinationPath .
 ```
 
 > 单文件即可运行：**Web 控制台的样式在编译期已嵌入二进制**，不需要额外的 `public/` 目录。
-> Linux 需 `liburing`（`apt install liburing2` / `pacman -S liburing`），其余依赖已静态链接；
-> macOS / Windows 无此依赖（io_uring 是 Linux 专有，非 Linux 平台自动走同步写路径）。
+> 不需要 `liburing`：badgercj 2.4.0 起 io_uring 走 libc syscall 直连；非 Linux 平台自动降级同步写。
 
 ### 源码
 
